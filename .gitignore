@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Agent harness scratch files, rewritten while an agent works here (never committed)
+.claude/tmp/
