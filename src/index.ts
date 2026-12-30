@@ -1,20 +1,33 @@
 /**
- * Public entry point of @trysac/ts-mcp-make-targets.
- *
- * Replace this placeholder with the utility's real API. Keep every export documented and covered by tests.
+ * Public entry point of @trysac/ts-mcp-make-targets: the MCP server, the allow-list parser, the
+ * make runner, the audit logger and the error class.
  */
 
-/**
- * Builds a greeting for `name`.
- *
- * @param name - Who to greet. Surrounding whitespace is ignored.
- * @returns The greeting, for example `"Hello, Ada!"`.
- * @throws {TypeError} When `name` is empty after trimming.
- */
-export function greet(name: string): string {
-  const trimmed = name.trim();
-  if (trimmed === "") {
-    throw new TypeError("name must not be empty");
-  }
-  return `Hello, ${trimmed}!`;
-}
+export {
+  DEFAULT_ALLOWLIST_LIMITS,
+  type ParseAllowListOptions,
+  parseAllowList,
+} from "./allowlist.js";
+export {
+  type AuditEntry,
+  AuditLogger,
+  type AuditStatus,
+} from "./audit.js";
+export {
+  type ErrorCode,
+  McpMakeTargetError,
+} from "./errors.js";
+export { DEFAULT_MAX_OUTPUT_BYTES, DEFAULT_TIMEOUT_MS } from "./limits.js";
+export {
+  type RunMakeTargetOptions,
+  type RunMakeTargetResult,
+  runMakeTarget,
+} from "./runner.js";
+export {
+  type JsonRpcResponse,
+  MAX_MESSAGE_BYTES,
+  McpServer,
+  type McpServerOptions,
+  type RequestId,
+  type Tool,
+} from "./server.js";

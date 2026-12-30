@@ -21,6 +21,9 @@
       "import": "./dist/index.js"
     }
   },
+  "bin": {
+    "ts-mcp-make-targets": "./dist/main.js"
+  },
   "files": [
     "dist"
   ],
@@ -38,7 +41,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "check": "node scripts/check.mjs",
-    "prepublishOnly": "npm run build"
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
