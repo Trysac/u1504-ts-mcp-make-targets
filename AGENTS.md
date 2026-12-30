@@ -23,8 +23,9 @@ Vitest with coverage (80 % minimum for lines, branches, functions and statements
 
 | Path | Contents |
 |---|---|
-| `src/` | Library source. `src/index.ts` is the only public entry point. |
-| `test/` | Vitest suites, one `*.test.ts` per source module. |
+| `src/` | Source. `src/index.ts` is the library's only entry point; `src/main.ts` is the command. |
+| `test/` | Vitest suites; see `docs/TESTING.md`. |
+| `examples/` | The Makefile, allow-list and requests of the README example, which a test runs. |
 | `scripts/` | Gate runner (`check.mjs`) and docs check (`check-docs.mjs`). Factory-owned. |
 | `docs/` | Architecture, testing, security, project record, stack and decision records. |
 | `.github/` | CI wrapper and Dependabot. Factory-owned. |
@@ -33,8 +34,8 @@ Vitest with coverage (80 % minimum for lines, branches, functions and statements
 
 ## Conventions
 
-- TypeScript strict mode, ES modules, Node.js 20+. Relative imports use the `.js` extension.
-- Every export is documented with TSDoc and covered by tests through the public entry point.
+- TypeScript strict mode, ES modules, Node.js 22+. Relative imports use the `.js` extension.
+- Every export is documented with TSDoc and covered by tests.
 - Behavior changes start with a failing test.
 - Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`); see CONTRIBUTING.md.
 - User-visible changes are added to `CHANGELOG.md` under `Unreleased`.
